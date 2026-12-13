@@ -1,5 +1,6 @@
 package com.example.indeed.invest.controller;
 
+import com.example.indeed.invest.dto.CompanyProfileDTO;
 import com.example.indeed.invest.dto.StockIndexDTO;
 import com.example.indeed.invest.exception.StockNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -17,5 +18,10 @@ public class MarketDataController {
     @GetMapping("/index/{symbol}")
     public StockIndexDTO getStockIndex(@PathVariable String symbol) throws StockNotFoundException {
         return marketDataService.getStockPrice(symbol);
+    }
+
+    @GetMapping("/companyProfile/{symbol}")
+    public CompanyProfileDTO getCompanyProfile(@PathVariable String symbol) throws StockNotFoundException {
+        return marketDataService.getCompanyProfile(symbol);
     }
 }

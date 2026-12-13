@@ -1,12 +1,14 @@
 package com.example.indeed.invest.service;
 
 import com.example.indeed.invest.client.MarketDataClient;
+import com.example.indeed.invest.dto.CompanyProfileDTO;
 import com.example.indeed.invest.dto.StockIndexDTO;
 import com.example.indeed.invest.exception.StockNotFoundException;
 import com.example.indeed.invest.model.ExternalStockResponse;
 import com.example.indeed.invest.model.StockIndex;
 import com.example.indeed.invest.repository.StockIndexRepo;
 import com.example.indeed.invest.utility.DateTimeFormat;
+import com.example.indeed.invest.utility.NumberUtility;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -56,6 +58,16 @@ public class MarketDataService {
 
     }
 
+    public CompanyProfileDTO getCompanyProfile(String symbol) throws StockNotFoundException {
+        StockIndex index = repo.findBySymbol(symbol);
+
+        if (index != null) {
+            log.info("Found {} in DB", symbol);
+            return getCompanyProfile(index);
+        }
+        throw new StockNotFoundException(symbol);
+    }
+
 
 
     /**
@@ -88,6 +100,31 @@ public class MarketDataService {
                 .symbolIndexShareVolume(index.getSymbolIndexShareVolume())
                 .change(index.getChange())
                 .changePercentage(index.getChangePercentage())
+                .build();
+    }
+
+    /**
+     *
+     * @param index
+     * @return
+     */
+    private CompanyProfileDTO getCompanyProfile(StockIndex index) {
+        return CompanyProfileDTO.builder()
+                .symbol(index.getSymbol())
+                .companyName(index.getName())
+                .description(index.getCompanyProfile().getCompanyProfile())
+                .sector(index.getCompanyProfile().getSector())
+                .industry(index.getCompanyProfile().getIndustry())
+                .listedSince(String.valueOf(index.getCompanyProfile().getListedSince()))
+                .headquarters(index.getCompanyProfile().getLocation())
+                .website(index.getCompanyProfile().getWebsite())
+                .marketCap(NumberUtility.financialNumberCompact(index.getMarketCap()))
+                .revenueGrowth(index.getCompanyProfile().getRevGrowth())
+                .profitGrowth(index.getCompanyProfile().getProfitGrowth())
+                .eps(index.getCompanyProfile().getEps())
+                .peRatio(index.getCompanyProfile().getPe())
+                .dividendYield(index.getCompanyProfile().getDividendYield())
+                .businessSegments(index.getCompanyProfile().getSegments().split(","))
                 .build();
     }
 

@@ -2,6 +2,7 @@ package com.example.indeed.invest.utility;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Date;
 
 public class DateTimeFormat {
@@ -16,5 +17,12 @@ public class DateTimeFormat {
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static Date getCurrentDate() {
+        LocalDate localDate = LocalDate.now();
+
+        // Direct conversion via java.sql.Date
+        return java.sql.Date.valueOf(localDate);
     }
 }

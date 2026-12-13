@@ -44,4 +44,15 @@ public class StockIndex {
     private float change;
     @Column(name="CHANGEPERCENTAGE")
     private float changePercentage;
+
+    // JOIN USING SYMBOL
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "SYMBOL",
+            referencedColumnName = "SYMBOL",
+            insertable = false,
+            updatable = false
+    )
+    private CompanyProfile companyProfile;
+
 }
